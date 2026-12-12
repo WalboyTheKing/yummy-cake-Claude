@@ -9,7 +9,7 @@ import { IconCheck, IconClose, IconUpload, IconWhatsApp } from '../ui/icons'
 import { useSite } from '../../lib/site'
 import { customMessage, openWhatsApp, waLink } from '../../lib/whatsapp'
 
-const TYPES = ['Gâteau personnalisé', 'Bento Cake', "Gâteau d'anniversaire", 'Gâteau en pot', 'Entremets', 'Mignardises', 'Autre']
+const TYPES = ['Gâteau personnalisé', 'Bento Cake', 'Mini gâteau', "Gâteau d'anniversaire", 'Gâteau en pot', 'Cake artisanal', 'Coffret gourmand', 'Autre']
 const OCCASIONS = ['Anniversaire', 'Mariage', 'Baptême', 'Célébration', 'Autre']
 const SWATCHES = [
   { name: 'Rose poudré', hex: '#F7DDE5' },

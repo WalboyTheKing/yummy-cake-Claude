@@ -1,12 +1,13 @@
 const WORDS = [
   'Gâteaux personnalisés',
   'Bento Cakes',
-  "Gâteaux d'anniversaire",
+  'Mini gâteaux',
   'Gâteaux en pot',
-  'Entremets',
-  'Mignardises',
-  'Croissants',
-  'Donuts',
+  'Croissants & Madeleines',
+  'Paninis & Mini burgers',
+  'Mini pizzas & Gratin',
+  'Yaourts maison',
+  'Bissap & Jus d’ananas',
 ]
 
 export function Marquee() {

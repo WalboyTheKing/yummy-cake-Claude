@@ -5,10 +5,8 @@ import { CATEGORIES, type CategoryId } from '../../data/products'
 import { Scallop } from '../ui/Scallop'
 import { SectionTitle } from '../ui/SectionTitle'
 import { Media } from '../ui/Media'
-import { IconZoom, IconWhatsApp } from '../ui/icons'
-import { Btn } from '../ui/Btn'
+import { IconZoom } from '../ui/icons'
 import { usePrefersReducedMotion, useLowPower } from '../../lib/hooks'
-import { waLink } from '../../lib/whatsapp'
 
 const Lightbox = lazy(() => import('../Lightbox'))
 
@@ -24,7 +22,7 @@ function Tile({ item, index, onOpen }: { item: GalleryItem; index: number; onOpe
   const reduced = usePrefersReducedMotion()
   const low = useLowPower()
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
-  const depth = index % 2 ? 26 : -26
+  const depth = index % 2 ? 22 : -22
   const y = useTransform(scrollYProgress, [0, 1], reduced || low ? [0, 0] : [-depth, depth])
   return (
     <motion.button
@@ -34,25 +32,23 @@ function Tile({ item, index, onOpen }: { item: GalleryItem; index: number; onOpe
       onClick={onOpen}
       data-cursor="Zoom"
       aria-label={`Agrandir : ${item.title}`}
-      initial={{ opacity: 0, scale: 0.9, y: 40 }}
+      initial={{ opacity: 0, scale: 0.92, y: 34 }}
       whileInView={{ opacity: 1, scale: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.9 }}
       viewport={{ once: true, margin: '-40px' }}
-      transition={{ duration: 0.7, delay: (index % 3) * 0.08, ease: [0.22, 1, 0.36, 1] }}
-      className={`group relative overflow-hidden rounded-[1.5rem] text-left ring-1 ring-chocolat/5 ${SPAN[item.span ?? 'normal']}`}
+      transition={{ duration: 0.65, delay: (index % 3) * 0.07, ease: [0.22, 1, 0.36, 1] }}
+      className={`group relative overflow-hidden rounded-[1.5rem] text-left ring-1 ring-chocolat/8 ${SPAN[item.span ?? 'normal']}`}
       style={{ background: `radial-gradient(circle at 50% 40%, #fff, ${item.tint})` }}
     >
-      <motion.div style={{ y }} className="absolute -inset-6 transition-transform duration-700 ease-out group-hover:scale-110">
-        <Media photo={item.photo} art={item.art} alt={item.title} className="h-full w-full p-10" />
+      <motion.div style={{ y }} className="absolute -inset-6 transition-transform duration-700 ease-out group-hover:scale-105">
+        <Media photo={item.photo} art={item.art} alt={item.title} focus={item.focus} className="h-full w-full p-10" />
       </motion.div>
-      {!item.real && (
-        <span className="absolute left-3 top-3 rounded-full bg-white/85 px-2.5 py-1 text-[0.65rem] font-bold uppercase tracking-wider text-chocolat/70 backdrop-blur">
-          Illustration
+      <span className="absolute inset-x-0 bottom-0 flex items-end justify-between bg-gradient-to-t from-black/80 via-black/40 to-transparent p-4 pt-14 text-vanille opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 max-md:opacity-100">
+        <span>
+          <span className="block font-display text-base font-bold leading-snug md:text-lg">{item.title}</span>
+          {item.subtitle && <span className="mt-0.5 block text-xs font-medium tabular-nums text-vanille/85">{item.subtitle}</span>}
         </span>
-      )}
-      <span className="absolute inset-x-0 bottom-0 flex items-end justify-between bg-gradient-to-t from-chocolat/70 to-transparent p-4 pt-12 text-vanille opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 max-md:opacity-100">
-        <span className="font-display text-base font-bold md:text-lg">{item.title}</span>
-        <span className="grid h-9 w-9 place-items-center rounded-full bg-white/20 backdrop-blur">
+        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white/20 backdrop-blur">
           <IconZoom width={17} height={17} />
         </span>
       </span>
@@ -70,8 +66,8 @@ export function Gallery() {
     <section id="galerie" aria-labelledby="titre-galerie" className="relative bg-white px-5 pb-24 pt-24 md:px-8 md:pb-32 md:pt-32">
       <Scallop color="#FFF7EB" />
       <div className="mx-auto max-w-7xl">
-        <SectionTitle id="titre-galerie" eyebrow="Laissez-vous inspirer" title="Galerie & inspirations">
-          Des idées pour nourrir votre envie. Les vignettes marquées « Illustration » sont des images d'inspiration : les photos des vraies créations d'Amidath viendront les remplacer.
+        <SectionTitle id="titre-galerie" eyebrow="Sorties de notre atelier" title="Galerie des vraies créations">
+          Un aperçu authentique des gâteaux, viennoiseries, coffrets gourmands et boissons réalisés par Amidath à Parakou.
         </SectionTitle>
 
         <div role="group" aria-label="Filtrer la galerie" className="scroll-hide -mx-5 mb-8 flex gap-2 overflow-x-auto px-5 pb-2 md:mx-0 md:flex-wrap md:justify-center md:overflow-visible md:px-0">
@@ -83,7 +79,7 @@ export function Gallery() {
                 type="button"
                 aria-pressed={active}
                 onClick={() => setFilter(c.id)}
-                className={`relative shrink-0 rounded-full px-5 py-2.5 text-sm font-bold transition-colors ${active ? 'text-white' : 'bg-vanille text-chocolat ring-1 ring-chocolat/10 hover:bg-poudre'}`}
+                className={`relative shrink-0 whitespace-nowrap rounded-full px-5 py-2.5 text-sm font-bold transition-colors ${active ? 'text-white' : 'bg-vanille text-chocolat ring-1 ring-chocolat/10 hover:bg-poudre'}`}
               >
                 {active && <motion.span layoutId="gchip" className="absolute inset-0 rounded-full bg-framboise-deep" transition={{ type: 'spring', stiffness: 380, damping: 30 }} />}
                 <span className="relative">{c.label}</span>
@@ -92,34 +88,12 @@ export function Gallery() {
           })}
         </div>
 
-        <motion.div layout className="grid auto-rows-[150px] grid-flow-dense grid-cols-2 gap-3 sm:auto-rows-[190px] md:grid-cols-4 md:gap-4 lg:auto-rows-[220px]">
+        <motion.div layout className="grid auto-rows-[160px] grid-flow-dense grid-cols-2 gap-3 sm:auto-rows-[200px] md:grid-cols-4 md:gap-4 lg:auto-rows-[225px]">
           <AnimatePresence mode="popLayout">
             {items.map((it, i) => (
               <Tile key={it.id} item={it} index={i} onOpen={() => setOpen(i)} />
             ))}
           </AnimatePresence>
-          {filter === 'all' && (
-            <motion.div
-              layout
-              initial={{ opacity: 0, scale: 0.9 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              className="col-span-2 flex flex-col items-center justify-center rounded-[1.5rem] border-2 border-dashed border-framboise/50 bg-poudre/40 p-5 text-center"
-            >
-              <p className="font-script text-2xl text-framboise-deep">Bientôt ici</p>
-              <p className="mt-1 text-sm font-semibold leading-snug text-chocolat/75">Les vraies photos des créations Yummy Cake.</p>
-              <Btn
-                size="sm"
-                variant="ghost"
-                className="mt-3"
-                href={waLink("Bonjour Amidath, pouvez-vous m'envoyer des photos de vos dernières créations ?")}
-                external
-                icon={<IconWhatsApp width={15} height={15} />}
-              >
-                Demander des photos
-              </Btn>
-            </motion.div>
-          )}
         </motion.div>
       </div>
 

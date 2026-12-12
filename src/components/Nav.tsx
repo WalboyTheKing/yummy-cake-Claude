@@ -80,7 +80,7 @@ export function Nav() {
                     href={`#${i.id}`}
                     onClick={go(i.id)}
                     aria-current={active === i.id ? 'true' : undefined}
-                    className={`relative rounded-full px-4 py-2 text-[0.95rem] font-semibold transition-colors ${
+                    className={`relative whitespace-nowrap shrink-0 rounded-full px-4 py-2 text-[0.95rem] font-semibold transition-colors ${
                       active === i.id ? 'text-framboise-deep' : 'text-chocolat/80 hover:text-framboise-deep'
                     }`}
                   >

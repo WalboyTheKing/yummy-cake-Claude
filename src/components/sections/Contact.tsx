@@ -122,8 +122,8 @@ export function Contact() {
             </div>
 
             <MapCard />
-            <p className="text-sm leading-relaxed text-vanille/65">
-              L'adresse précise et les horaires vous sont communiqués par Amidath lors de votre commande.
+            <p className="text-sm leading-relaxed text-vanille/70">
+              {SITE.qualityBadge} — Retrait à {SITE.district} ({SITE.landmark}) ou livraison selon votre commande.
             </p>
           </motion.div>
 
@@ -166,8 +166,8 @@ export function Contact() {
         <footer className="mt-20 border-t border-vanille/15 pt-8 text-center">
           <p className="font-display text-2xl font-bold tracking-[0.14em]">YUMMY CAKE</p>
           <p className="mt-1 font-script text-2xl text-dore">La douceur qui fait voyager vos papilles ! ❤️</p>
-          <p className="mt-3 text-sm text-vanille/65">{SITE.city} · quartier {SITE.district} · {SITE.country}</p>
-          <p className="mt-1 text-xs text-vanille/45">© {new Date().getFullYear()} YUMMY CAKE — Tous droits réservés.</p>
+          <p className="mt-3 text-sm text-vanille/70">{SITE.locationLabel} · {SITE.country}</p>
+          <p className="mt-1 text-xs text-vanille/45">© {new Date().getFullYear()} YUMMY CAKE — Fait maison, rien que pour vous.</p>
         </footer>
       </div>
     </section>

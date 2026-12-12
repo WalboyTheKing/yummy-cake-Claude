@@ -2,8 +2,9 @@ import { useEffect, useState } from 'react'
 import { motion, AnimatePresence, type PanInfo } from 'framer-motion'
 import type { GalleryItem } from '../data/gallery'
 import { Media } from './ui/Media'
-import { IconArrow, IconArrowLeft, IconClose, IconZoom } from './ui/icons'
+import { IconArrow, IconArrowLeft, IconClose, IconWhatsApp, IconZoom } from './ui/icons'
 import { useDialog } from '../lib/hooks'
+import { productMessage, waLink } from '../lib/whatsapp'
 
 export default function Lightbox({
   items,
@@ -76,7 +77,7 @@ export default function Lightbox({
             key={item.id}
             custom={dir}
             initial={{ opacity: 0, x: dir * 120, scale: 0.92 }}
-            animate={{ opacity: 1, x: 0, scale: zoom ? 1.6 : 1 }}
+            animate={{ opacity: 1, x: 0, scale: zoom ? 1.5 : 1 }}
             exit={{ opacity: 0, x: dir * -120, scale: 0.92 }}
             transition={{ type: 'spring', stiffness: 220, damping: 28 }}
             drag={zoom ? false : 'x'}
@@ -84,10 +85,9 @@ export default function Lightbox({
             dragElastic={0.3}
             onDragEnd={onDragEnd}
             onClick={() => setZoom((z) => !z)}
-            className={`h-full max-h-[70svh] w-full max-w-3xl overflow-hidden rounded-[2rem] ${zoom ? 'cursor-zoom-out' : 'cursor-zoom-in'}`}
-            style={{ background: `radial-gradient(circle at 50% 40%, #fff, ${item.tint})` }}
+            className={`h-full max-h-[70svh] w-full max-w-3xl overflow-hidden rounded-[2rem] bg-black/30 ring-1 ring-white/10 ${zoom ? 'cursor-zoom-out' : 'cursor-zoom-in'}`}
           >
-            <Media photo={item.photo} art={item.art} alt={item.title} className="h-full w-full p-6 md:p-12" imgClassName="h-full w-full object-contain" eager />
+            <Media photo={item.photo} art={item.art} alt={item.title} focus={item.focus} className="h-full w-full p-6 md:p-12" imgClassName="h-full w-full object-contain" eager />
           </motion.div>
         </AnimatePresence>
 
@@ -103,11 +103,20 @@ export default function Lightbox({
         )}
       </div>
 
-      <div className="p-5 text-center">
+      <div className="flex flex-col items-center gap-2 p-5 text-center">
         <p className="font-display text-xl font-bold">{item.title}</p>
-        <p className="mt-1 text-xs text-vanille/70">
-          {item.real ? 'Création Yummy Cake' : "Illustration d'inspiration — pas une création réelle d'Amidath"}
+        <p className="text-xs font-medium tabular-nums text-vanille/75">
+          {item.subtitle ? `${item.subtitle} · Création Yummy Cake` : 'Création artisanale Yummy Cake'}
         </p>
+        <a
+          href={waLink(productMessage(item.title, item.subtitle))}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-1 inline-flex items-center gap-2 rounded-full bg-[#128C4A] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#0E7A40]"
+        >
+          <IconWhatsApp width={14} height={14} />
+          Commander cette création
+        </a>
       </div>
     </motion.div>
   )

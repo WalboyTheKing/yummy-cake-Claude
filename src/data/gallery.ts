@@ -1,41 +1,162 @@
 import type { ArtKind } from '../components/art/Cakes'
 import type { CategoryId } from './products'
 
-/**
- * ============================================================
- *  GALERIE & INSPIRATIONS
- *
- *  Pour ajouter une VRAIE photo de Yummy Cake :
- *    1. Placez l'image (WebP de préférence) dans public/photos
- *    2. Ajoutez un bloc ci-dessous avec  photo: "/photos/nom.webp"
- *       et  real: true  (le bandeau « illustration » disparaît)
- *
- *  `span` règle la taille de la vignette dans la mosaïque :
- *    "tall" (haute) · "wide" (large) · "big" (grande) · "normal"
- * ============================================================
- */
-
 export interface GalleryItem {
   id: string
   category: CategoryId
   title: string
+  subtitle?: string
   art: ArtKind
   photo?: string
-  /** true uniquement pour une vraie création d'Amidath (photo réelle). */
+  focus?: string
   real?: boolean
   span?: 'tall' | 'wide' | 'big' | 'normal'
   tint: string
 }
 
 export const GALLERY: GalleryItem[] = [
-  { id: 'g1', category: 'custom', title: 'Étages & fleurs', art: 'custom', span: 'big', tint: '#F7DDE5' },
-  { id: 'g2', category: 'bento', title: 'Bento cœur', art: 'bento', span: 'normal', tint: '#FFF0D9' },
-  { id: 'g3', category: 'donut', title: 'Donut rose', art: 'donut', span: 'normal', tint: '#FDE4EC' },
-  { id: 'g4', category: 'birthday', title: 'Fête & bougies', art: 'birthday', span: 'tall', tint: '#FBEBD5' },
-  { id: 'g5', category: 'jar', title: 'Pot gourmand', art: 'jar', span: 'normal', tint: '#EAF4F1' },
-  { id: 'g6', category: 'entremets', title: 'Glaçage miroir', art: 'entremets', span: 'wide', tint: '#F9D6E2' },
-  { id: 'g7', category: 'croissant', title: 'Croissant doré', art: 'croissant', span: 'normal', tint: '#FFF1DB' },
-  { id: 'g8', category: 'mignardises', title: 'Petites bouchées', art: 'mignardises', span: 'normal', tint: '#F6E2EA' },
-  { id: 'g9', category: 'donut', title: 'Donut chocolat', art: 'donut-choc', span: 'normal', tint: '#F2E2D6' },
-  { id: 'g10', category: 'bento', title: 'Bento cerises', art: 'bento', span: 'tall', tint: '#FBE3EA' },
+  {
+    id: 'g1',
+    category: 'cakes',
+    title: 'Mini gâteau papillons',
+    subtitle: '3 000F / 4 000F',
+    art: 'birthday',
+    photo: '/assets/aistudio/WhatsApp_Image_2026-12-12_at_19.36.34_34524a28.jpeg',
+    focus: '50% 62%',
+    real: true,
+    span: 'big',
+    tint: '#F7DDE5',
+  },
+  {
+    id: 'g2',
+    category: 'cakes',
+    title: 'Bento Cake « HBD my Love »',
+    subtitle: '2 000F / 2 500F',
+    art: 'bento',
+    photo: '/assets/aistudio/WhatsApp_Image_2026-12-12_at_19.36.36_1cafb47c.jpeg',
+    focus: '50% 68%',
+    real: true,
+    span: 'normal',
+    tint: '#FFF0D9',
+  },
+  {
+    id: 'g3',
+    category: 'cakes',
+    title: 'Gâteau en pot Lotus Biscoff',
+    subtitle: '1 000F – 2 000F',
+    art: 'jar',
+    photo: '/assets/aistudio/WhatsApp_Image_2026-12-12_at_19.36.47__2__d1758a10.jpeg',
+    focus: '50% 48%',
+    real: true,
+    span: 'normal',
+    tint: '#FDE4EC',
+  },
+  {
+    id: 'g4',
+    category: 'snacks',
+    title: 'Coffret gourmand & boissons',
+    subtitle: 'Sur commande',
+    art: 'mignardises',
+    photo: '/assets/aistudio/WhatsApp_Image_2026-12-12_at_19.39.58_67924693.jpeg',
+    focus: '50% 52%',
+    real: true,
+    span: 'tall',
+    tint: '#FBEBD5',
+  },
+  {
+    id: 'g5',
+    category: 'cakes',
+    title: 'Gâteau en pot chocolat Oreo',
+    subtitle: '1 000F – 2 000F',
+    art: 'jar',
+    photo: '/assets/aistudio/WhatsApp_Image_2026-12-12_at_19.36.47__1__627c8e15.jpeg',
+    focus: '50% 50%',
+    real: true,
+    span: 'normal',
+    tint: '#F2E2D6',
+  },
+  {
+    id: 'g6',
+    category: 'snacks',
+    title: 'Mini burgers & Hot dogs',
+    subtitle: '700F · Hot dog 500F',
+    art: 'mignardises',
+    photo: '/assets/aistudio/WhatsApp_Image_2026-12-12_at_19.36.40__1__9dcc256b.jpeg',
+    focus: '50% 55%',
+    real: true,
+    span: 'wide',
+    tint: '#FFF1DB',
+  },
+  {
+    id: 'g7',
+    category: 'viennoiseries',
+    title: 'Croissants au beurre',
+    subtitle: '5 à 1 000F',
+    art: 'croissant',
+    photo: '/assets/aistudio/WhatsApp_Image_2026-12-12_at_19.36.42_042c1ebc.jpeg',
+    focus: '50% 50%',
+    real: true,
+    span: 'normal',
+    tint: '#FFF1DB',
+  },
+  {
+    id: 'g8',
+    category: 'cakes',
+    title: 'Cake chocolat Lotus',
+    subtitle: '100F – 5 000F',
+    art: 'entremets',
+    photo: '/assets/aistudio/WhatsApp_Image_2026-12-12_at_19.36.48_d47a01da.jpeg',
+    focus: '50% 50%',
+    real: true,
+    span: 'normal',
+    tint: '#F2E2D6',
+  },
+  {
+    id: 'g9',
+    category: 'snacks',
+    title: 'Gratin de pomme de terre',
+    subtitle: '2 500F',
+    art: 'mignardises',
+    photo: '/assets/aistudio/WhatsApp_Image_2026-12-12_at_19.36.38_88655ece.jpeg',
+    focus: '50% 52%',
+    real: true,
+    span: 'normal',
+    tint: '#FBEBD5',
+  },
+  {
+    id: 'g10',
+    category: 'drinks',
+    title: 'Bissap & Jus d’ananas',
+    subtitle: '300F / 500F',
+    art: 'jar',
+    photo: '/assets/aistudio/WhatsApp_Image_2026-12-12_at_19.39.55_96cd629f.jpeg',
+    focus: '50% 56%',
+    real: true,
+    span: 'tall',
+    tint: '#FBE3EA',
+  },
+  {
+    id: 'g11',
+    category: 'viennoiseries',
+    title: 'Pains viennois dorés',
+    subtitle: '200F / 300F / 500F',
+    art: 'croissant',
+    photo: '/assets/aistudio/WhatsApp_Image_2026-12-12_at_19.36.40__3__b65dac00.jpeg',
+    focus: '50% 48%',
+    real: true,
+    span: 'normal',
+    tint: '#FFF0D9',
+  },
+  {
+    id: 'g12',
+    category: 'snacks',
+    title: 'Rollers de saucisse & yaourt',
+    subtitle: '5 à 1 000F',
+    art: 'mignardises',
+    photo: '/assets/aistudio/WhatsApp_Image_2026-12-12_at_19.36.46_ef49d387.jpeg',
+    focus: '50% 52%',
+    real: true,
+    span: 'normal',
+    tint: '#F6E2EA',
+  },
 ]
