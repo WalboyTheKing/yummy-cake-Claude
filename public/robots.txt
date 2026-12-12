@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+# Ajoutez ici l'adresse du sitemap une fois le nom de domaine connu :
+# Sitemap: https://VOTRE-DOMAINE/sitemap.xml
